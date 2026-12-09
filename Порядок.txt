@@ -1,8 +1,9 @@
 создаем каталог и переходим в него 
 mkdir drupalvm 
 =================================================================================================
-export VAGRANT_SERVER_URL="https://vagrant.elab.pro" #используем альтернативный сервер
+
 далее инициализируем vagrantfile vagrant init bento/ubuntu-24.04
+export VAGRANT_SERVER_URL="https://vagrant.elab.pro" #используем альтернативный сервер
 далее редактируем Vagrantfile Вносим изменения в строке Vagrant.configure("2") do |config|
 config.vm.box = ""ubuntu/jammy64"
 
