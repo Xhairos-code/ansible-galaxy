@@ -1,0 +1,94 @@
+---
+# Drupal settings
+drupal_domain: "_"
+drupal_composer_install_dir: "/var/www/drupal"
+drupal_core_path: "{{ drupal_composer_install_dir }}/web"
+drupal_core_owner: "www-data"
+drupal_core_owner_become: false
+drupal_install_site: true
+drupal_build_composer_project: true
+
+drupal_db_backend: "pgsql"
+drupal_db_host: "127.0.0.1"
+drupal_db_user: "drupal"
+drupal_db_password: "drupal"
+drupal_db_name: "drupal"
+
+drupal_version: "11"
+drush_launcher_version: "0.10.2"
+drush_version: "13"
+drupal_composer_project_package: "drupal/recommended-project:^{{ drupal_version }}"
+drupal_composer_project_options: "--prefer-dist --no-interaction"
+drupal_composer_dependencies:
+  - "drush/drush:^{{ drush_version }}"
+
+# PHP settings
+php_version: "8.3"
+php_enable_php_fpm: true
+php_fpm_listen: "/run/php/php{{ php_version }}-fpm.sock"
+php_fpm_pool_user: "www-data"
+php_fpm_pool_group: "www-data"
+php_memory_limit: "256M"
+php_upload_max_filesize: "64M"
+php_post_max_size: "64M"
+php_packages_extra:
+  - "php{{ php_version }}-pgsql"
+  - "php{{ php_version }}-gd"
+  - "php{{ php_version }}-xml"
+  - "php{{ php_version }}-mbstring"
+  - "php{{ php_version }}-curl"
+  - "php{{ php_version }}-zip"
+  - "php{{ php_version }}-opcache"
+  - "unzip"
+
+# NGINX settings
+nginx_remove_default_vhost: true
+nginx_vhosts:
+  - listen: "80 default_server"
+    server_name: "{{ drupal_domain }}"
+    root: "{{ drupal_core_path }}"
+    index: "index.php index.html index.htm"
+    extra_parameters: |
+      client_max_body_size 64M;
+
+      location / {
+          try_files $uri /index.php?$query_string;
+      }
+
+      location @rewrite {
+          rewrite ^ /index.php;
+      }
+
+      location ~ '\.php$|^/update.php' {
+          fastcgi_split_path_info ^(.+?\.php)(|/.*)$;
+          include fastcgi_params;
+          fastcgi_param HTTP_PROXY "";
+          fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+          fastcgi_param PATH_INFO $fastcgi_path_info;
+          fastcgi_param QUERY_STRING $query_string;
+          fastcgi_intercept_errors on;
+          fastcgi_pass unix:{{ php_fpm_listen }};
+      }
+
+      location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg)$ {
+          try_files $uri @rewrite;
+          expires max;
+          log_not_found off;
+      }
+
+      location ~ (^|/)\. {
+          return 403;
+      }
+
+# PostgreSQL settings
+postgresql_databases:
+  - name: "{{ drupal_db_name }}"
+    owner: "{{ drupal_db_user }}"
+    encoding: "UTF8"
+    lc_collate: "en_US.UTF-8"
+    lc_ctype: "en_US.UTF-8"
+
+postgresql_users:
+  - name: "{{ drupal_db_user }}"
+    password: "{{ drupal_db_password }}"
+    role_attr_flags: "CREATEDB,SUPERUSER"
