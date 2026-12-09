@@ -1,0 +1,58 @@
+создаем каталог и переходим в него 
+mkdir drupalvm 
+=================================================================================================
+export VAGRANT_SERVER_URL="https://vagrant.elab.pro" #используем альтернативный сервер
+далее инициализируем vagrantfile vagrant init bento/ubuntu-24.04
+далее редактируем Vagrantfile Вносим изменения в строке Vagrant.configure("2") do |config|
+config.vm.box = ""ubuntu/jammy64"
+
+разкомментируем: config.vm.synced_folder ".", "/vagrant", disabled: true
+
+config.vm.provider "virtualbox" do |vb| vb.gui = true 
+добавим 
+vb.customize ["modifyvm", :id, "--uart1", "off"] 
+vb.customize ["modifyvm", :id, "--uart2", "off"] 
+vb.customize ["modifyvm", :id, "--uart3", "off"] 
+vb.customize ["modifyvm", :id, "--uart4", "off"] 
+разкомментируем end
+запускаем 
+vagrant up
+ждем когда vagrant создаст виртуальную машину
+vagrant ssh войти в виртуальную машину exit выйти лучше сразу установить python3.9
+для того чтоб ansibe получил доступ и мог управлять нашей виртуальной машиной нужно получить к ней доступ и проверить связь.
+vagrant ssh-config 
+нас интересует HostName (ip)
+IdentityFile файл ключа для доступа к ВМ
+=================================================================================================
+изменяем инвентарь по умолчанию для ansible
+
+sudo nano /etc/ansible/hosts  файла может и не быть в каталоге
+внутри пишем
+[myhosts]
+ip хоста из vagrant ssh-config  строка HostName (ip)
+сохраняем закрываем
+=================================================================================================
+
+создаем в рабочем каталоге файл ansible.cfg с содержимым
+[defaults]
+inventory = ./hosts
+host_key_checking = False
+allow_broken_conditionals = True
+
+далее
+
+создаем в рабочем каталоге файл inventory.ini нужен для подключения ansible
+sudo nano inventory.ini
+содержание можно посмотреть в файле
+=================================================================================================
+установить роли ansible-galaxy
+для этого создадим файл requirements.yml (содержимое в файле на github)
+ansible-galaxy install -r requirements.yml
+
+проверим установленные роли 
+ansible-galaxy role list
+=================================================================================================
+запускаем наш playbook.yml 
+ansible-playbook -i inventory.ini playbook.yml
+
+
