@@ -1,4 +1,5 @@
 # ansible-galaxy
+ASCII
 .
 ├── inventory.ini
 ├── playbook.yml
