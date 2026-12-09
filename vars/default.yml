@@ -1,5 +1,5 @@
 ---
-# Drupal settings
+# Drupal
 drupal_domain: "_"
 drupal_composer_install_dir: "/var/www/drupal"
 drupal_core_path: "{{ drupal_composer_install_dir }}/web"
@@ -22,7 +22,7 @@ drupal_composer_project_options: "--prefer-dist --no-interaction"
 drupal_composer_dependencies:
   - "drush/drush:^{{ drush_version }}"
 
-# PHP settings
+# PHP
 php_version: "8.3"
 php_enable_php_fpm: true
 php_fpm_listen: "/run/php/php{{ php_version }}-fpm.sock"
@@ -41,7 +41,7 @@ php_packages_extra:
   - "php{{ php_version }}-opcache"
   - "unzip"
 
-# NGINX settings
+# NGINX
 nginx_remove_default_vhost: true
 nginx_vhosts:
   - listen: "80 default_server"
@@ -80,7 +80,8 @@ nginx_vhosts:
           return 403;
       }
 
-# PostgreSQL settings
+# PostgreSQL
+postgresql_version: "16"
 postgresql_databases:
   - name: "{{ drupal_db_name }}"
     owner: "{{ drupal_db_user }}"
