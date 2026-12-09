@@ -81,7 +81,14 @@ nginx_vhosts:
       }
 
 # PostgreSQL
+# PostgreSQL settings
 postgresql_version: "16"
+postgresql_enable_pgdg_repo: true
+postgresql_bin_path: "/usr/lib/postgresql/{{ postgresql_version }}/bin"
+postgresql_config_path: "/etc/postgresql/{{ postgresql_version }}/main"
+postgresql_daemon: "postgresql"
+postgresql_data_dir: "/var/lib/postgresql/{{ postgresql_version }}/main"
+
 postgresql_databases:
   - name: "{{ drupal_db_name }}"
     owner: "{{ drupal_db_user }}"
@@ -93,3 +100,4 @@ postgresql_users:
   - name: "{{ drupal_db_user }}"
     password: "{{ drupal_db_password }}"
     role_attr_flags: "CREATEDB,SUPERUSER"
+
