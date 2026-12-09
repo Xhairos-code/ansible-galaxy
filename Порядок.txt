@@ -53,7 +53,9 @@ ansible-galaxy install -r requirements.yml
 проверим установленные роли 
 ansible-galaxy role list
 =================================================================================================
-запускаем наш playbook.yml 
+создаем каталоги tasks туда файл roles.yml
+и vars туда файл default.yml
+запускаем наш playbook.yml
 ansible-playbook -i inventory.ini playbook.yml
 
 
