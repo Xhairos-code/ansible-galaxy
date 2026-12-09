@@ -3,6 +3,9 @@
   hosts: web
   become: true
 
+  environment:
+    COMPOSER_ALLOW_SUPERUSER: "1"
+
   vars_files:
     - vars/default.yml
 
