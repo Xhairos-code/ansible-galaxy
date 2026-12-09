@@ -1,6 +1,6 @@
 ---
-- name: Deploy Drupal 11 with NGINX, PHP 8.3 and PostgreSQL
-  hosts: all
+- name: Разворачиваем Drupal 11, NGINX, PHP 8.3 и PostgreSQL
+  hosts: web
   become: true
 
   environment:
@@ -10,34 +10,18 @@
     - vars/default.yml
 
   pre_tasks:
-    - name: Update apt cache (Debian/Ubuntu)
+    - name: Install postgresql-common
       ansible.builtin.apt:
+        name: postgresql-common
+        state: present
         update_cache: true
-        cache_valid_time: 3600
-      when: ansible_os_family == "Debian"
+      when: ansible_facts["os_family"] == "Debian"
 
-    - name: Install prerequisites for PostgreSQL repository
-      ansible.builtin.apt:
-        name:
-          - curl
-          - ca-certificates
-          - gnupg
-        state: present
-      when: ansible_os_family == "Debian"
-
-    - name: Add PostgreSQL PGDG signing key
-      ansible.builtin.get_url:
-        url: https://postgresql.org
-        dest: /etc/apt/trusted.gpg.d/pgdg.asc
-        mode: "0644"
-      when: ansible_os_family == "Debian"
-
-    - name: Add PostgreSQL PGDG repository
-      ansible.builtin.apt_repository:
-        repo: "deb http://postgresql.org {{ ansible_distribution_release }}-pgdg main"
-        state: present
-        filename: pgdg
-      when: ansible_os_family == "Debian"
+    - name: Configure official PostgreSQL PGDG repository
+      ansible.builtin.command:
+        cmd: /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+        creates: /etc/apt/sources.list.d/pgdg.sources
+      when: ansible_facts["os_family"] == "Debian"
 
   tasks:
     - name: Run Drupal stack roles
