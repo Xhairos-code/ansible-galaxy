@@ -10,19 +10,19 @@
     - vars/default.yml
 
   pre_tasks:
-    - name: Install postgresql-common
+    - name: Устанавливаем postgresql-common
       ansible.builtin.apt:
         name: postgresql-common
         state: present
         update_cache: true
       when: ansible_facts["os_family"] == "Debian"
 
-    - name: Configure official PostgreSQL PGDG repository
+    - name: Указываем официальный PostgreSQL PGDG репозиторийy
       ansible.builtin.command:
         cmd: /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
         creates: /etc/apt/sources.list.d/pgdg.sources
       when: ansible_facts["os_family"] == "Debian"
 
   tasks:
-    - name: Run Drupal stack roles
+    - name: Запускаем роли Drupal из файла
       ansible.builtin.import_tasks: tasks/roles.yml
