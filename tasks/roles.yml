@@ -1,28 +1,28 @@
 ---
-- name: Install and configure NGINX
+- name: Устанавливаем NGINX
   ansible.builtin.import_role:
     name: geerlingguy.nginx
 
-- name: Install and configure PostgreSQL
+- name: Устанавливаем PostgreSQL
   ansible.builtin.import_role:
     name: geerlingguy.postgresql
 
-- name: Configure PHP versions repository
+- name: Настраиваем репозиторий версий PHP
   ansible.builtin.import_role:
     name: geerlingguy.php-versions
 
-- name: Install and configure PHP and PHP-FPM
+- name: Устанавливаем и настраиваем PHP и PHP-FPM
   ansible.builtin.import_role:
     name: geerlingguy.php
 
-- name: Install Composer
+- name: Устарнавливаем Composer
   ansible.builtin.import_role:
     name: geerlingguy.composer
 
-- name: Install Drush
+- name: Устанавливаем Drush
   ansible.builtin.import_role:
     name: geerlingguy.drush
 
-- name: Install and configure Drupal
+- name: Устанавливаем и настраиваем Drupal
   ansible.builtin.import_role:
     name: geerlingguy.drupal
