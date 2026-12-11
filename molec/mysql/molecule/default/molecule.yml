@@ -1,0 +1,43 @@
+---
+# Dependency management (download roles/collections
+scenario:
+  name: default
+  test_sequence:
+    - dependency
+    - destroy
+    - syntax
+    - create
+    - prepare
+    - converge
+    - idempotence
+    - verify
+    - destroy
+
+dependency:
+  name: galaxy
+
+driver:
+  name: docker
+
+platforms:
+  - name: instance-mysql
+    image: geerlingguy/docker-ubuntu2404-ansible:latest
+    pre_build_image: true
+    command: sleep infinity
+    tmpfs:
+      - /var/lib/mysql
+    security_opts:
+      - apparmor=unconfined
+    ulimits:
+      - "nofile:65535:65535"
+provisioner:
+  name: ansible
+  config_options:
+    defaults:
+      remote_tmp: /tmp/.ansible/tmp
+  inventory:
+    host_vars:
+      instance-mysql:
+        ansible_user: root
+verifier:
+  name: ansible

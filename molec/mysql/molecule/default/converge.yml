@@ -1,0 +1,15 @@
+---
+# Purpose: bring the instance to the desired state by running the role under test.
+# Molecule calls this playbook with `molecule converge`.
+- name: Converge
+  hosts: all
+  become: true
+
+  vars:
+    mysql_root_password: "TestRootPassword123!"
+    wp_db_name: "test_wordpress"
+    wp_db_user: "test_wp_user"
+    wp_db_password: "TestWpPassword123!"
+
+  roles:
+    - role: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}"

@@ -1,0 +1,28 @@
+---
+- name: Prepare
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Разрешить управление службами в Docker-контейнере
+      ansible.builtin.copy:
+        dest: /usr/sbin/policy-rc.d
+        content: |
+          #!/bin/sh
+          exit 0
+        mode: "0755"
+
+    - name: Установка и инициализация mysql-server-8.0 в обход бага postinst в Docker
+      ansible.builtin.shell: |
+        export DEBIAN_FRONTEND=noninteractive
+        apt-get update
+        apt-get install -y --no-install-recommends mysql-server-8.0 || true
+        printf '#!/bin/sh\nexit 0\n' > /var/lib/dpkg/info/mysql-server-8.0.postinst
+        dpkg --configure -a
+        mkdir -p /var/lib/mysql /var/run/mysqld
+        chown -R mysql:mysql /var/lib/mysql /var/run/mysqld
+        if [ ! -d /var/lib/mysql/mysql ]; then
+          mysqld --initialize-insecure --user=mysql
+        fi
+      args:
+        creates: /var/lib/mysql/mysql

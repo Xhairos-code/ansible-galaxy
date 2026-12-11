@@ -1,0 +1,10 @@
+создал директорию для работы и перешел в неё
+скопировал роль установки mysql с прошлого урока.
+добавл заготовку сценария molecule init scenario
+отредактировал файлы роли defaults/main.yml, meta/main.yml, tasks/main.yml
+отредактировал файлы сценария molecule:
+ - molecule/default/converge.yml
+ - molecule/default/verify.yml
+очистил кэш сценария molecule reset
+проверил матрицу тестирования molecule matrix test
+запустил цикл тестирования molecule test

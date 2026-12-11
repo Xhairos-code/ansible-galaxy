@@ -1,0 +1,5 @@
+---
+mysql_root_password: "StrongRootPassword123!"
+wp_db_name: "wordpress"
+wp_db_user: "wp_user"
+wp_db_password: "StrongWpPassword123!"

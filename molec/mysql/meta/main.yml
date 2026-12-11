@@ -1,0 +1,14 @@
+---
+galaxy_info:
+  author: xhairos
+  description: Установка и базовая настройка MySQL для WordPress
+  license: MIT
+  min_ansible_version: "2.14"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - jammy
+        - noble
+
+collections:
+  - community.mysql
